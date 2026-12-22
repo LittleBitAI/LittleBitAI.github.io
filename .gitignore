@@ -1,0 +1,15 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+*.local
+
+# Internal planning, persona guidelines, and design tool artifacts (do not publish)
+PRODUCT.md
+DESIGN.md
+.impeccable/
+public/images/*.json
