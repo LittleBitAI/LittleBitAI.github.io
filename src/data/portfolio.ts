@@ -42,12 +42,15 @@ export interface ProjectCaseStudy {
   shortName: string
   category: ProjectCategory
   subtitle: string
+  storyHeadline: string
+  storyBullets: string[]
   stageLine: string
   period: string
   scope: string
   role: string
   summary: string
   tags: string[]
+  videoSrc?: string
   verificationHighlights: VerificationNote[]
   problem: string[]
   approach: { title: string; body: string }[]
@@ -62,9 +65,9 @@ export const PROFILE = {
   englishName: 'Minki Kim',
   role: 'AI 엔지니어',
   focus: '에이전트 자동화 · 추론 최적화 · RAG 평가',
-  headline: '직접 쓰는 AI 도구를 만들고 실험으로 효과를 확인합니다.',
+  headline: '직접 쓰는 AI 시스템을 만들고, 작동하는 결과로 증명합니다.',
   subcopy:
-    '코딩 에이전트, 외국어 강의 번역, 로컬 GPU 이미지 생성처럼 매일 부딪히는 작업을 자동화해 왔습니다. 문제가 생기면 감으로 넘기지 않고 단계를 나눠 원인을 좁힌 뒤 같은 조건에서 전후를 비교합니다.',
+    '코딩 에이전트, 로컬 GPU 추론 최적화, 온디바이스 강의 학습 앱, RAG 평가 파이프라인까지 직접 설계하고 배포했습니다.',
   email: 'cjday999@gmail.com',
   primaryGithubUrl: 'https://github.com/LittleBitAI',
   primaryGithubHandle: 'LittleBitAI',
@@ -251,6 +254,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     shortName: 'wiki-agent',
     category: '에이전트 · 자동화',
     subtitle: '코딩 에이전트 작업 규칙 자동화 · 근거 검색 · 번역 가드레일',
+    storyHeadline: '세션마다 잊던 규칙을 자동 주입하고\n근거 검색과 번역 오류까지 바로잡다',
+    storyBullets: [
+      '세션 시작·도구 실행 전 작업 규칙 훅 자동 주입 및 브랜치 리뷰 병합',
+      '연결 그래프 + Jev 판단 모델 결합으로 근거 검색률 89.6% → 100%, 해결률 68% → 85%',
+      '한국식 단위·부정어 가드레일 오탐 수정으로 번역 영어 잔류 16/30 → 실앱 0/424',
+    ],
     stageLine: '작업 규칙 훅 주입, Jev 근거 판정, 리뷰·병합, 한국어 번역을 한 화면에 묶은 데스크톱 앱',
     period: '2026.09 – 진행중',
     scope: '개인 프로젝트',
@@ -349,6 +358,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     shortName: 'ai-generation',
     category: '추론 최적화',
     subtitle: '로컬 GPU 이미지 생성 파이프라인 추론 속도 최적화',
+    storyHeadline: '원본 구도를 그대로 지키면서\n로컬 GPU 생성 시간을 44.1% 줄이다',
+    storyBullets: [
+      'FirstBlockCache·TaylorSeer·MagCache 3종을 고정 시드로 비교해 구도 유지 기법만 채택',
+      'CFG 조건부·비조건부 캐시 슬롯 격리 및 새 생성마다 상태 초기화 훅 구현',
+      'RTX 3080 10GB 16회 실측 기준 34.9초 → 19.5초 단축, 태그 충족 92.4 → 92.5 유지',
+    ],
     stageLine: '디퓨전 캐시 3종을 동일 시드로 비교해 품질을 지키며 GPU 생성 시간을 44.1% 줄인 앱',
     period: '2026.10 – 진행중',
     scope: '개인 프로젝트',
@@ -403,6 +418,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     shortName: '영상 번역 오버레이',
     category: '제품 · 배포',
     subtitle: '온디바이스 STT · 8종 시각화 AI 튜터 · 서버리스 LAN 동기화 학습 앱',
+    storyHeadline: '외국어 강연 자막을 넘어 그림·수식 튜터와\n서버리스 LAN 동기화까지 한 앱에 묶다',
+    storyBullets: [
+      '기기 내 whisper.cpp(Vulkan·ARM64)와 문맥 용어 교정으로 1시간 번역 300~400원·23분 74초',
+      '형태소 조사 분리 + 8종 격리 샌드박스 시각화(SVG·KaTeX·시연) 및 재열람 0원 저장',
+      '중간 서버 없는 PC↔폰 LAN 암호화 동기화 · Google Search 그라운딩 후속 강의 추천 (v0.1.17)',
+    ],
     stageLine: '기기 내 whisper.cpp 자막, 8종 샌드박스 시각화 튜터, 요약·LAN 동기화·후속 추천을 묶은 Windows·Android 앱',
     period: '2026.11 – 진행중',
     scope: '개인 프로젝트 · v0.1.17 Windows / Android 정식 배포',
@@ -510,6 +531,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     shortName: '입찰메이트',
     category: 'RAG 평가',
     subtitle: '공공기관 RFP 98건 질의응답 RAG 4단계 분리 평가',
+    storyHeadline: '총점 대신 검색·전달·충실성·정답률을 나눠\n98건 공공 RFP의 핵심 병목을 특정하다',
+    storyBullets: [
+      'RFP 98건·Test 872문항 기준 탐색(99.4%·93.7%)·전달(91.5%)·충실성(76.9%)·정답률(83.7%) 분리 채점',
+      '오답 유형화와 지연 구간 분석으로 다중 근거 종합 오답과 2회 호출 지연(p50 5.0초) 특정',
+      '중단 시 완료 문항을 재사용하는 Resume 실행 파이프라인 및 평가 보고서 PDF 4종 공개',
+    ],
     stageLine: '검색·근거 전달·충실성·정답률을 나눠 채점해 병목을 찾아낸 RAG 평가 파이프라인',
     period: '2026.10',
     scope: '6인 팀 프로젝트',

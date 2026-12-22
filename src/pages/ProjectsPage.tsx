@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ProjectLiveDemo } from '../components/demos/ProjectLiveDemos'
 import { PageTransition } from '../components/PageTransition'
-import { RagPipelineSvgExhibit } from '../components/StagePreview'
-import { PROJECTS, type ProjectCaseStudy, type ProjectCategory } from '../data/portfolio'
+import { PROJECTS, type ProjectCategory } from '../data/portfolio'
 
 const CATEGORIES: ('전체' | ProjectCategory)[] = [
   '전체',
@@ -13,69 +13,6 @@ const CATEGORIES: ('전체' | ProjectCategory)[] = [
   '제품 · 배포',
   'RAG 평가',
 ]
-
-function ProjectCardVisual({ project }: { project: ProjectCaseStudy }) {
-  if (project.slug === 'wiki-agent') {
-    return (
-      <div className="w-full h-full p-5 sm:p-6 bg-[#14171F] flex items-center justify-center">
-        <div className="w-full rounded-lg overflow-hidden shadow-xl border border-white/10 bg-black">
-          <img
-            src="./images/wiki-app-whole.webp"
-            alt="wiki-agent 데스크톱 앱 화면"
-            className="card-media w-full h-auto block"
-          />
-        </div>
-      </div>
-    )
-  }
-
-  if (project.slug === 'video-translate-overlay-2') {
-    return (
-      <div className="w-full h-full p-5 sm:p-6 bg-[#14171F] flex items-center justify-center gap-4">
-        <div className="w-[70%] rounded-lg overflow-hidden shadow-xl border border-white/10 bg-black">
-          <img
-            src="./images/vto-explain-cls.webp"
-            alt="video-translate-overlay-2 Windows AI 개념 튜터 화면"
-            className="card-media w-full h-auto block"
-          />
-        </div>
-        <div className="w-[26%] rounded-xl overflow-hidden shadow-xl border border-white/10 bg-black">
-          <img
-            src="./images/vto-mobile-demo.webp"
-            alt="video-translate-overlay-2 Android 인터랙티브 수식 시연 화면"
-            className="card-media w-full h-auto block"
-          />
-        </div>
-      </div>
-    )
-  }
-
-  if (project.slug === 'ai-generation') {
-    const bars = Array.from({ length: 24 }, (_, i) => i >= 5 && i <= 19 && i % 3 !== 0)
-    return (
-      <div className="w-full h-full p-7 bg-white flex flex-col justify-between">
-        <div className="flex items-center justify-between text-sm text-[var(--color-ink-muted)]">
-          <span className="font-semibold text-[var(--color-ink)]">MagCache 30스텝 개념 도식</span>
-          <span className="font-mono font-semibold text-[var(--color-cobalt)]">Diffusers · PyTorch</span>
-        </div>
-        <div className="grid grid-cols-[repeat(24,minmax(0,1fr))] gap-1.5 items-end h-28 my-auto">
-          {bars.map((cached, idx) => (
-            <div
-              key={idx}
-              style={{ height: cached ? '56%' : '100%' }}
-              className={`rounded-xs ${cached ? 'bg-[var(--color-cobalt)]' : 'bg-[#CBD5E1]'}`}
-            />
-          ))}
-        </div>
-        <div className="text-sm text-[var(--color-ink-body)]">
-          조건부 · 비조건부 캐시 슬롯 격리 및 요청별 초기화
-        </div>
-      </div>
-    )
-  }
-
-  return <RagPipelineSvgExhibit compact />
-}
 
 export function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<'전체' | ProjectCategory>('전체')
@@ -96,7 +33,7 @@ export function ProjectsPage() {
               프로젝트
             </h1>
             <p className="text-[17px] xl:text-[18px] text-[var(--color-ink-body)] leading-[1.8] max-w-[58ch]">
-              직접 만들고 같은 조건에서 효과를 확인한 4개 AI 프로젝트입니다. 항목을 열면 시스템 구조, 실험 결과, 오류 수정 기록을 볼 수 있습니다.
+              직접 만들고 같은 조건에서 검증한 4개 핵심 AI 프로젝트입니다. 각 항목에서 자동재생 시연과 실제 앱 화면을 바로 전환해 볼 수 있습니다.
             </p>
           </div>
 
@@ -135,7 +72,7 @@ export function ProjectsPage() {
           </div>
         </div>
 
-        {/* Unboxed 1920x1080 2x2 Editorial Grid */}
+        {/* 1920x1080 2x2 Live-Demo Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 xl:gap-x-12 gap-y-14 xl:gap-y-16">
           {filtered.map((project, idx) => (
             <motion.article
@@ -148,19 +85,17 @@ export function ProjectsPage() {
                 delay: reduced ? 0 : idx * 0.04,
                 ease: [0.23, 1, 0.32, 1],
               }}
-              className="work-entry relative flex flex-col gap-6"
+              className="flex flex-col gap-6"
             >
-              <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-[var(--color-line)] shadow-[0_6px_24px_rgba(17,19,24,0.05)]">
-                <ProjectCardVisual project={project} />
-              </div>
+              <ProjectLiveDemo project={project} compact />
 
               <div className="flex-1 flex flex-col justify-between gap-6">
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <h2 className="work-title text-2xl xl:text-[26px] font-bold tracking-[-0.015em] text-[var(--color-ink)] transition-colors duration-150">
+                    <h2 className="text-2xl xl:text-[26px] font-bold tracking-[-0.015em] text-[var(--color-ink)]">
                       <Link
                         to={`/projects/${project.slug}`}
-                        className="text-inherit no-underline after:absolute after:inset-0"
+                        className="text-inherit hover:text-[var(--color-cobalt)] transition-colors no-underline"
                       >
                         {project.title}
                       </Link>
@@ -173,9 +108,22 @@ export function ProjectsPage() {
                   <p className="text-base font-semibold text-[var(--color-cobalt)] leading-[1.5]">
                     {project.subtitle}
                   </p>
-                  <p className="text-[17px] text-[var(--color-ink-body)] leading-[1.78]">
-                    {project.summary}
-                  </p>
+
+                  <ul className="p-0 list-none space-y-2">
+                    {project.storyBullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2 text-base text-[var(--color-ink-body)] leading-[1.65]"
+                      >
+                        <Check
+                          className="w-4 h-4 text-[var(--color-cobalt)] shrink-0 mt-1.5"
+                          strokeWidth={2.4}
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--color-line)]">
@@ -190,13 +138,13 @@ export function ProjectsPage() {
                     ))}
                   </div>
 
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[var(--color-ink)] shrink-0"
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="pressable btn-ink inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-ink)] text-white px-4 py-2 text-[15px] font-semibold no-underline shrink-0"
                   >
-                    <span>자세히 보기</span>
-                    <ArrowRight className="arrow-nudge w-4 h-4 text-[var(--color-cobalt)]" strokeWidth={2.2} />
-                  </span>
+                    <span>케이스 스터디</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </motion.article>

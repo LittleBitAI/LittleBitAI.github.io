@@ -7,6 +7,7 @@ import {
   ScreenshotGallery,
   WikiAblationChart,
 } from '../components/charts/InteractiveVisuals'
+import { ProjectLiveDemo } from '../components/demos/ProjectLiveDemos'
 import { ProjectDiagram } from '../components/diagrams/ProjectDiagrams'
 import { PageTransition } from '../components/PageTransition'
 import { getProjectBySlug, PROJECTS } from '../data/portfolio'
@@ -145,10 +146,13 @@ export function ProjectDetailPage() {
 
           {/* Right Wide Editorial Reading Canvas */}
           <div className="lg:col-span-8 xl:col-span-9 space-y-20 min-w-0">
-            {/* Lead Screenshot Gallery */}
-            {project.screenshots && project.screenshots.length > 0 && (
-              <ScreenshotGallery items={project.screenshots} />
-            )}
+            {/* Lead Auto-Playing Live Demo + Real App Screenshot Gallery */}
+            <div className="space-y-8">
+              <ProjectLiveDemo project={project} />
+              {project.screenshots && project.screenshots.length > 0 && (
+                <ScreenshotGallery items={project.screenshots} />
+              )}
+            </div>
 
             {/* 01. Problem & Background */}
             <section id="problem" className="scroll-mt-32 space-y-6">
