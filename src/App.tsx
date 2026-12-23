@@ -11,13 +11,24 @@ import { ProjectsPage } from './pages/ProjectsPage'
 
 function AnimatedRoutes() {
   const location = useLocation()
+  const scrollTarget = (location.state as { scrollTo?: string } | null)?.scrollTo
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [location.pathname])
+    if (!scrollTarget) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
+  }, [location.pathname, scrollTarget])
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence
+      mode="wait"
+      initial={false}
+      onExitComplete={() => {
+        if (!scrollTarget) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+        }
+      }}
+    >
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<ProjectsPage />} />

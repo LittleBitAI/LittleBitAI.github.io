@@ -33,7 +33,7 @@ export function ProjectsPage() {
               프로젝트
             </h1>
             <p className="text-[17px] xl:text-[18px] text-[var(--color-ink-body)] leading-[1.8] max-w-[58ch]">
-              직접 만들고 같은 조건에서 검증한 4개 핵심 AI 프로젝트입니다. 각 항목에서 자동재생 시연과 실제 앱 화면을 바로 전환해 볼 수 있습니다.
+              4개 핵심 AI 앱의 화면 구조와 구동 흐름을 먼저 확인할 수 있습니다. 각 상세 페이지 하단에는 실험 검증과 트러블슈팅 기록을 따로 분리했습니다.
             </p>
           </div>
 
@@ -138,13 +138,22 @@ export function ProjectsPage() {
                     ))}
                   </div>
 
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="pressable btn-ink inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-ink)] text-white px-4 py-2 text-[15px] font-semibold no-underline shrink-0"
-                  >
-                    <span>케이스 스터디</span>
-                    <ArrowRight className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="pressable btn-ink inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-ink)] text-white px-4 py-2 text-[15px] font-semibold no-underline"
+                    >
+                      <span>앱 구조</span>
+                      <ArrowRight className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      state={{ scrollTo: 'troubleshooting' }}
+                      className="pressable btn-outline inline-flex items-center gap-1 rounded-lg bg-white border border-[var(--color-line-strong)] text-[var(--color-ink)] px-3.5 py-2 text-[15px] font-semibold no-underline"
+                    >
+                      <span>트러블슈팅</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.article>
